@@ -280,6 +280,16 @@
         font-weight: 700; font-size: .95rem; padding: 10px 18px; border-radius: 999px;
       }
       .trip-open:hover { text-decoration: underline; }
+      .trip-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .trip-map {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 42px;
+        background: transparent; color: var(--accent); border: 1px solid var(--accent);
+        text-decoration: none; font-weight: 700; font-size: .95rem;
+        padding: 9px 17px; border-radius: 999px;
+      }
+      .trip-map svg { width: 16px; height: 16px; flex: none; }
+      .trip-map:hover { text-decoration: underline; background: var(--surface-2); }
+      .trip-map:focus-visible, .trip-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .trip-note { margin: 0; color: var(--ink-soft); font-size: .85rem; }
     </style>
   </head>
@@ -329,7 +339,7 @@
       <div id="trips-view" role="tabpanel" aria-labelledby="tab-trips" hidden>
         <div class="trips-head">
           <h2>我的旅遊</h2>
-          <p>你自己的完整旅程，分國內、國外收好，之後每趟旅行都往這裡加。</p>
+          <p>你去過的地點與完整旅程，分國內、國外收好，之後每趟旅行都往這裡加。點「Google 地圖」可直接搜尋該地點的位置。</p>
         </div>
 
         <section class="trip-group" aria-label="國內旅遊">
@@ -337,7 +347,7 @@
           <article class="trip-card">
             <div class="trip-top">
               <span class="trip-badge">國內・露營地點</span>
-              <span class="trip-dates">新竹縣五峰鄉・想去</span>
+              <span class="trip-dates">新竹縣五峰鄉・已去過</span>
             </div>
             <h4>愛上比來露營地</h4>
             <dl class="trip-facts">
@@ -362,7 +372,10 @@
               <li><span class="d">附近</span><span>五指山、北埔冷泉</span></li>
               <li><span class="d">訂位</span><span>透過 iCamping 線上訂位</span></li>
             </ul>
-            <a class="trip-open" href="https://m.icamping.app/store/asbr344" target="_blank" rel="noopener">在 iCamping 查看與訂位 ↗</a>
+            <div class="trip-actions">
+              <a class="trip-open" href="https://m.icamping.app/store/asbr344" target="_blank" rel="noopener">在 iCamping 查看與訂位 ↗</a>
+              <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%84%9B%E4%B8%8A%E6%AF%94%E4%BE%86%E9%9C%B2%E7%87%9F%E5%8D%80+%E6%96%B0%E7%AB%B9%E7%B8%A3%E4%BA%94%E5%B3%B0%E9%84%89" target="_blank" rel="noopener" aria-label="在 Google 地圖搜尋愛上比來露營區（新竹縣五峰鄉）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google 地圖 ↗</a>
+            </div>
           </article>
         </section>
 
@@ -371,7 +384,7 @@
           <article class="trip-card">
             <div class="trip-top">
               <span class="trip-badge">國外・越南</span>
-              <span class="trip-dates">2026 年 12 月 29 日（二）– 2027 年 1 月 1 日（五）・4 天</span>
+              <span class="trip-dates">2026 年 12 月 29 日（二）– 2027 年 1 月 1 日（五）・4 天・即將出發</span>
             </div>
             <h4>河內跨年四日遊</h4>
             <dl class="trip-facts">
@@ -398,7 +411,10 @@
               <li><span class="d">Day 3</span><span>文廟、火車街、越式洗髮、夜市，晚上 SPA</span></li>
               <li><span class="d">Day 4</span><span>西湖，傍晚搭機返台</span></li>
             </ul>
-            <a class="trip-open" href="https://williamslchang-blip.github.io/hanoi-travel-guide/" target="_blank" rel="noopener">打開完整河內旅遊指南 ↗</a>
+            <div class="trip-actions">
+              <a class="trip-open" href="https://williamslchang-blip.github.io/hanoi-travel-guide/" target="_blank" rel="noopener">打開完整河內旅遊指南 ↗</a>
+              <a class="trip-map" href="https://www.google.com/maps/search/?api=1&amp;query=Skylink+Tower+4+Dang+Dung+Ba+Dinh+Hanoi" target="_blank" rel="noopener" aria-label="在 Google 地圖搜尋河內住宿 Skylink Tower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Google 地圖 ↗</a>
+            </div>
             <p class="trip-note">完整版指南（含 6 間米其林餐廳與 15 個必去景點地圖）存放在 GitHub Pages，永久保存。</p>
           </article>
         </section>
@@ -407,7 +423,7 @@
       <footer>
         <p>資料整理於 2026 年 12 月 14 日，共 246 則，整合自 Facebook（148 則，含收藏、個人動態與社團貼文）與 Instagram（98 則，含收藏、按讚與追蹤動態）：你自己的紀錄 48 則、別人介紹的 198 則，混在一起查，也可以按「性質」分開看。</p>
         <p>分類統計：三鐵 87 則、美景（旅遊地點）52 則、美食 73 則、露營地 34 則。點「看原文」會連回原始貼文。</p>
-        <p>「我的旅遊」收錄你自己的旅程與想去的地點，目前國內有愛上比來露營地（想去）、國外有河內跨年四日遊一趟；完整版河內指南存放在 GitHub Pages，永久保存。</p>
+        <p>「我的旅遊」收錄你去過的地點與完整旅程，目前國內有愛上比來露營地（已去過）、國外有河內跨年四日遊一趟（即將出發）；每張卡片都可點「Google 地圖」直接搜尋位置，完整版河內指南存放在 GitHub Pages，永久保存。</p>
       </footer>
     </div>
 
